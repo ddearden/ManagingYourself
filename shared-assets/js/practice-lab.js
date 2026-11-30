@@ -196,10 +196,9 @@ window.PracticeLab = (() => {
   function createShell(root, { name, time, stages, instructions, restart, hasProgress }) {
     const header = element('header', 'lab-header');
     const brand = element('div', 'frame header-inner');
-    brand.append(
-      element('p', 'course-line', 'LEAD 3030 | Managing Yourself Before Leading Others'),
-      element('h1', '', name)
-    );
+ brand.append(
+  element('h1', '', name)
+);
     header.append(brand);
     const utility = element('nav', 'lab-utility');
     utility.setAttribute('aria-label', 'Practice Lab tools');
@@ -256,7 +255,7 @@ window.PracticeLab = (() => {
     const screen = element('div');
     main.append(progress, live, screen);
     const footer = element('footer', 'lab-footer');
-    footer.append(element('div', 'frame', 'LEAD 3030 | Practice Lab | Ungraded Learning Activity'));
+ footer.append(element('div', 'frame', 'Practice Lab | Ungraded Learning Activity'));
     root.append(skip, header, utility, main, footer);
 
     let announcement;
