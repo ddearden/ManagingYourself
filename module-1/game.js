@@ -16,7 +16,7 @@
   }
 
   const shell = lab.createShell(document.querySelector('#practice-lab'), {
-    name: 'Practice Lab 01 · ' + content.title,
+    name: 'Module 1 | Practice Lab',
     time: content.time,
     stages: 4,
     instructions: () => content.instructions.map(text => element('p', '', text)),
