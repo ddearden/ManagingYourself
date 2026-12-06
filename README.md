@@ -13,6 +13,8 @@ The Practice Labs are short browser-based learning activities for *Managing Your
 
 **Module 3 · The Attention Budget** — Managing Attention: Focus, Distraction, and Mental Energy. Balance an important draft and a communication responsibility across six simulated work blocks. Compare strategies under the same starting conditions, then build a plan for a challenging reading. The activity complements the Attention Audit. Estimated playing time is 5–7 minutes. [Open Practice Lab 03](./module-3/index.html).
 
+**Module 4 · The Commitment Challenge** — Managing Commitments: Priorities, Limits, and Saying Yes or No. Build a commitment board, then adjust it when an unexpected group project responsibility arrives. Estimated playing time is 3–5 minutes. [Open Practice Lab 04](./module-4/index.html).
+
 ### Preview locally
 
 Open `index.html` in a browser and select a lab, or open its `module-N/index.html` directly. Keep the directory structure intact. No installation or build is required.
@@ -24,6 +26,8 @@ python -m http.server 8000 --bind 127.0.0.1
 ```
 
 Open the local directory or a lab directly. Stop the server with Ctrl+C when finished. [Directory](http://127.0.0.1:8000/) · [Lab 1](http://127.0.0.1:8000/module-1/) · [Lab 2](http://127.0.0.1:8000/module-2/) · [Lab 3](http://127.0.0.1:8000/module-3/)
+
+For Lab 4 in this checkout, start the HTTP server at the repository root, then open [Lab 4](http://127.0.0.1:8000/module-4/).
 
 ### File map
 
@@ -45,6 +49,10 @@ Open the local directory or a lab directly. Stop the server with Ctrl+C when fin
 | `module-3/content.js` | Scenarios, action descriptions, notification messages, toolkit, and debrief |
 | `module-3/game.js` | Deterministic simulation, dashboard, comparison, toolkit feedback, and in-memory session state |
 | `module-3/game.css` | Resource indicators, action cards, timeline, comparison, and toolkit layouts |
+| `module-4/index.html` | Standalone entry point and inline planner illustration |
+| `module-4/content.js` | Protected commitments, requests, option hours, feedback, and debrief |
+| `module-4/game.js` | Commitment board, capacity calculations, initial and final reviews, and in-memory state |
+| `module-4/game.css` | Capacity dashboard, commitment cards, and responsive comparison |
 | [DESIGN-SYSTEM.md](./DESIGN-SYSTEM.md) | Visual and interaction standards |
 | [GAME-DESIGN-STANDARDS.md](./GAME-DESIGN-STANDARDS.md) | Instructional design standards |
 | [TESTING.md](./TESTING.md) | Verification results and acceptance checks |
@@ -57,6 +65,29 @@ Open the local directory or a lab directly. Stop the server with Ctrl+C when fin
 4. Use the shared welcome, completion, navigation, feedback, hint, and card builders. For placement, supply selection and placement callbacks to `PracticeLab.selectAndPlace()`, then create sources and destinations by ID. Stage logic validates attempted moves and updates the board.
 5. Test the new lab against [TESTING.md](./TESTING.md). Add an active directory link when the experience is ready for review.
 6. For Module 2, edit scenario and instructional copy in `module-2/content.js`. Keep the option keys stable when changing wording. If an action, option, or condition changes, review its availability and consequence rules in `module-2/game.js`. Retest all valid combinations affected by the change. Rewinding resets the decisions and messages that depend on the initial action. Restart and Play Again also clear completed attempts.
+
+### Lab 4 mechanics and maintenance
+
+The board starts with 20 available hours and 12 hours of protected commitments. Students decide how to respond to four requests. The initial review saves their choices and totals for comparison. The group project adds three protected hours for the final board. Students can keep or revise any of their four choices. Reducing or withdrawing a prior commitment prompts timely communication. Both boards can exceed capacity, and students can complete the activity in that state.
+
+Edit the scenario, protected commitments, option hours, and instructional copy in `module-4/content.js`. Keep request IDs unique and retain one option per action type in each request. If hours change, check the scenario wording and available-hours value in `module-4/game.js`, then rerun capacity and comparison checks. Changes to the final board leave the initial snapshot intact. Restart, Play Again, and a page reload clear the in-memory session. The lab assumes reasonable renegotiation requests are accepted so students can focus on capacity and follow-through. Verification limits are recorded in [TESTING.md](./TESTING.md#practice-lab-04--the-commitment-challenge).
+
+### Lab 4 repository and Canvas setup
+
+Review Lab 4 on the `lead-3030-commitment-challenge` branch. Keep deployment subject to instructor approval and use the existing GitHub Pages configuration.
+
+After approval and deployment, verify the expected standalone URL and use the following embed in the Canvas Rich Content Editor’s HTML view. Retain the direct link for students using a viewer that blocks the iframe. Adjust iframe height after checking scrolling, keyboard access, and the return instruction in Student View. The activity requires no submission or gradebook setup. [Expected Lab 4 GitHub Pages address](https://ddearden.github.io/ManagingYourself/module-4/index.html)
+
+```html
+<iframe
+  src="https://ddearden.github.io/ManagingYourself/module-4/index.html"
+  title="The Commitment Challenge — LEAD 3030 Practice Lab 04"
+  width="100%"
+  height="860"
+  style="border:0;">
+</iframe>
+<p><a href="https://ddearden.github.io/ManagingYourself/module-4/index.html">Open The Commitment Challenge in your browser</a></p>
+```
 
 ### Lab 3 mechanics and maintenance
 

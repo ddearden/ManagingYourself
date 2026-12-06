@@ -1,5 +1,20 @@
 # Practice Lab verification
 
+## Practice Lab 04 · The Commitment Challenge
+
+| Area | Method and result |
+| --- | --- |
+| Commitment and capacity rules | Automated Chrome playthroughs exercised all 54 initial combinations. Checked the 20 available hours, 12 initially protected hours, every intermediate selection and review gate, all four capacity feedback bands, and the accepted, renegotiated, and declined groups. Forty initial boards fit within 20 hours. Twenty-two fit after the unexpected event with their original choices intact. |
+| Unexpected responsibility and revision | All 54 combinations retained their four choices and gained exactly three protected hours at Stage 2. The before-and-after comparison matched independently calculated totals. A separate run revised earlier selections, reduced and withdrew commitments, checked the communication and agreement guidance, reopened the final board, and verified that the initial comparison values persisted. Overcommitted boards could proceed to completion. |
+| Navigation and reset | The local directory opened Lab 4. Review, Continue, final review, revision, completion, and Finish led to their intended views. Finish displayed the Canvas return instruction. Restart cancellation preserved the board. Restart confirmation, Play Again, and reload cleared prior choices. |
+| Layout and accessibility | Completed playthroughs at 320, 390, 768, and 1,280 CSS px in Chrome 158. Checked for horizontal overflow and clipping and measured visible buttons and radio labels at 44 × 44 CSS px or larger. Reviewed rendered desktop and mobile screens. A complete keyboard run used Tab, arrows, Enter, and Space. Verified focus styling, heading focus, How to Play dialog Escape and focus return, reduced-motion emulation, and polite announcements. Checked heading order, unique IDs, ARIA references, radio group names, and comparison table semantics. Sampled text contrast ranged from 4.77:1 to 11.31:1. The focus ring on the selected radio surface measured 5.54:1, and the radio label border on white measured 4.15:1. The 320 px run included emulated touch taps. |
+| Standalone, iframe, and privacy | Verified local file startup, HTTP at a project subpath, and end-to-end play in a cross-origin iframe using `sandbox="allow-scripts"`. Finish kept the parent page in place. The monitored standalone runs issued only GET requests for the local directory, pages, and assets, with no failed requests or JavaScript errors. Verified empty cookies, local storage, session storage, IndexedDB, and Cache Storage. Choices lived in page memory. |
+| Existing labs | SHA-256 verification matched all 15 files in Modules 1–3 and `shared-assets/` against the extracted workspace baseline saved before browser verification. Representative Chrome runs reached Finish from the directory for all three labs. Lab 1 covered evidence, both reconstructions, and the alternate account. Lab 2 covered reactions, the pause, assessment, message assembly, and transfer. Lab 3 covered workspace inspection, two work sessions, comparison, and the toolkit. |
+
+### Lab 4 verification limits
+
+The browser checks used local Playwright and Chrome. The hash comparison used the local extracted files, without a remote Git or published-site comparison. The Lab 4 browser checks covered the listed behaviors and sampled accessibility criteria. Screen-reader speech, a full automated accessibility scan, physical touch hardware, Safari, Firefox, learner timing for the 3–5 minute estimate, and actual Canvas Student View remain unverified. The GitHub Pages URL is the expected destination after instructor approval and deployment.
+
 ## Practice Lab 03 · The Attention Budget
 
 | Area | Method and result |

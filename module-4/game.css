@@ -1,0 +1,176 @@
+.commitment-screen {
+  display: grid;
+  gap: 14px;
+}
+
+.commitment-screen > .stage-intro,
+.commitment-screen > .lab-navigation,
+.commitment-screen > p { margin: 0; }
+.commitment-screen > .button { justify-self: start; }
+
+.board-overview, .request-board {
+  display: grid;
+  gap: 12px;
+}
+
+.capacity-dashboard, .protected-list {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  border-radius: 12px;
+  padding: 14px;
+  background: var(--paper);
+}
+
+.protected-list { background: var(--linen); }
+.capacity-stats, .review-groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.capacity-stats dd, .review-groups dt, .review-totals {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.capacity-bar {
+  position: relative;
+  display: flex;
+  height: 15px;
+  border: 1px solid var(--control-line);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.capacity-limit {
+  position: absolute;
+  inset-block: 0;
+  border-inline-start: 3px dashed var(--ink);
+}
+
+.capacity-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  list-style: none;
+  padding: 0;
+}
+
+.capacity-legend li::before {
+  content: '';
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-inline-end: 6px;
+  border: 1px solid var(--control-line);
+  border-radius: 2px;
+}
+
+.segment-0, .legend-0::before { background: var(--steel); }
+.segment-1, .legend-1::before { background: var(--denim); }
+.segment-2, .legend-2::before { background: var(--linen); }
+
+.request-card {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 8px 12px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.request-card legend {
+  max-width: 100%;
+  padding-inline: 4px;
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.original-choice { color: var(--steel-strong); }
+.request-options { display: grid; gap: 6px; margin-block-start: 8px; }
+.request-option {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 6px 9px;
+  border: 1px solid var(--control-line);
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 0.882rem;
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.request-option:hover, .request-option:has(:checked) { background: var(--blue-soft); }
+.request-option:has(:checked) { box-shadow: inset 0 0 0 1px var(--steel-strong); }
+.request-option:has(:focus-visible) { outline: 3px solid var(--steel-strong); outline-offset: 2px; }
+.request-option input { margin: 0; flex: none; accent-color: var(--steel-strong); }
+.option-text {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 8px;
+}
+
+.option-label { font-weight: 700; }
+.option-hours { white-space: nowrap; }
+.option-offer { flex-basis: 100%; }
+.communication {
+  margin-block-start: 8px;
+  padding-inline-start: 8px;
+  border-inline-start: 3px solid var(--amber);
+}
+
+.review-groups { margin: 0; }
+.review-groups > div {
+  background: var(--paper);
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.capacity-comparison {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 0.882rem;
+  line-height: 1.4;
+}
+
+.capacity-comparison caption {
+  padding-block-end: 6px;
+  text-align: start;
+}
+
+.capacity-comparison th, .capacity-comparison td {
+  text-align: start;
+  vertical-align: top;
+  border: 1px solid var(--line);
+  padding: clamp(5px, 1vw, 12px);
+}
+
+.capacity-comparison th { background: var(--paper); color: var(--ink); }
+.capacity-comparison thead th { background: var(--linen); }
+
+@media (min-width: 720px) {
+  .board-overview { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); }
+  .request-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 430px) {
+  .capacity-dashboard, .protected-list { gap: 6px; padding: 10px; }
+  .protected-list h3 { font-size: 1rem; }
+  .capacity-legend li { flex-basis: 100%; }
+  .capacity-stats { grid-template-columns: 1fr; gap: 4px; }
+  .capacity-stats > div { display: flex; justify-content: space-between; gap: 8px; }
+  .capacity-stats dd { text-align: end; }
+  .review-groups { grid-template-columns: 1fr; gap: 6px; }
+}
+
+@media (forced-colors: active) {
+  .capacity-bar, .capacity-legend li::before { forced-color-adjust: none; }
+  .request-option:has(:focus-visible) { outline-color: Highlight; }
+  .request-option:has(:checked) { border-color: Highlight; }
+}
