@@ -1,5 +1,54 @@
 # Practice Lab verification
 
+## Practice Lab 03 · The Attention Budget
+
+| Area | Method and result |
+| --- | --- |
+| Deterministic rules | Node traversed all 10,189 valid six-block sequences and compared the 2,955 unfinished decision prefixes and resulting events with an independent model. Checks covered initialization, action availability, 10-minute costs, starting-energy thresholds, progress caps, recovery, message handling, both notification windows, the switching rule, combined reductions, and history data. No unfinished state had fewer than three available actions. |
+| Balance | 125 sequences completed the draft and addressed the important message. Of those, 61 prepared the environment, 64 did not, and 112 included a purposeful break. These categories can overlap. Eleven completed both responsibilities after starting with messages and two did so after starting with browsing. A focus-only strategy reached eight units by block 5 with no energy and the message still pending. Six blocks of browsing or of repeated messages yielded no draft progress. The approved resource values were used as supplied. |
+| Browser gameplay | Local Chromium-based Edge runs covered all four stages, out-of-order and initially concealed workspace reveals, all five actions, repeat messages, notifications, resource feedback, and timeline updates. The repeated session started at the original conditions. The comparison matched the engine’s actual results and the original timeline persisted through an optional third session. The third session included a pending draft and message and could still advance. |
+| Transfer and completion | Placed multiple cards in one area, moved a card to another area, removed it, checked placement-dependent feedback, and revised and reviewed a retained plan. Verified the review gate, completion, the return-to-Canvas instruction, restart cancellation, and reset controls. |
+| Responsive layout | End-to-end runs at 320, 390, 768, and 1,280 CSS px. Measured visible controls and checked the welcome view, survey, dashboard, comparison, and toolkit for horizontal overflow, clipping, and 44 × 44 CSS px target size. Reviewed rendered welcome, dashboard, comparison, and toolkit views. |
+| Accessibility | Completed a 390 px run using native keyboard events. Verified the focus ring on tabbed controls, heading focus after stage changes, reopening of the review workflow, return of focus after removing a placed strategy, dialog Escape and focus return, reduced-motion emulation, and polite resource updates. Automated DOM checks covered heading order, unique IDs, ARIA references, and readable names and values for progress indicators. Sampled text contrast ratios ranged from 4.77:1 to 12.52:1, and sampled component and focus contrast ratios ranged from 3.79:1 to 6.13:1. A full 320 px run used emulated touch input. |
+| Static hosting and privacy | Verified the root directory link, direct file access, a local HTTP server, and end-to-end play in a sandboxed iframe with `allow-scripts`. Finishing stayed in the same frame and displayed the return instruction. Browser runs observed no JavaScript errors, broken lab assets, third-party page requests, cookies, local or session storage entries, or IndexedDB databases. |
+| Lab 1 and Lab 2 regressions | All 11 files in `module-1/`, `module-2/`, and `shared-assets/` matched their pre-change SHA-256 hashes in the extracted workspace. Local Chromium completed one representative path for each lab. Lab 1 covered evidence, both reconstructions, the alternate account, and the debrief. Lab 2 covered reaction reveals, an initial response, assessment, message assembly, a second pathway and comparison, transfer, and completion. |
+
+### Representative viable strategies for instructor review
+
+The following sequences are examples for verification. The student-facing lab does not display them.
+
+| Block sequence | Draft and message | Remaining energy | Interruptions / switches |
+| --- | --- | ---: | --- |
+| Prepare, Focus, Break, Focus, Focus, Messages | 8 of 8 and addressed | 1 | 0 / 0 |
+| Focus, Focus, Focus, Messages, Break, Focus | 8 of 8 and addressed | 1 | 1 / 0 |
+| Focus, Focus, Focus, Focus, Focus, Messages | 8 of 8 and addressed | 0 | 2 / 0 |
+| Browse, Messages, Focus, Break, Focus, Focus | 8 of 8 and addressed | 1 | 0 / 1 |
+
+To reproduce the path counts after changing the rules, run this JavaScript in Node from the lab directory. The full verification also compared each transition with independent expectations and checked history, resource bounds, and disabled actions.
+
+```js
+const lab = require('./module-3/game.js');
+const counts = { valid: 0, bothResponsibilities: 0 };
+function visit(session) {
+  if (session.block === lab.rules.blocks) {
+    counts.valid++;
+    if (session.work === lab.rules.requiredWork && session.addressed) counts.bothResponsibilities++;
+    return;
+  }
+  for (const action of lab.available(session)) visit(lab.takeAction(session, action));
+}
+visit(lab.start());
+console.log(counts);
+```
+
+### Lab 3 instructor acceptance checks
+
+1. Time representative learner runs and verify the 5–7 minute estimate and 10-minute design target. Include learners who choose different strategies or finish a session with unfinished responsibilities.
+2. Try the lab with a physical phone and a screen reader such as NVDA or VoiceOver. Check how it reads action consequences, simulated resources, comparison row and column headers, and strategy placement. Confirm the full experience in Firefox and Safari if those browsers are in use.
+3. After instructor approval and deployment, verify the hosted URL and the Canvas embed in the actual course using Student View. Check the direct link, iframe sizing, scrolling, keyboard focus, and finish instruction. Check the Canvas mobile app if students will use it.
+
+Local browser automation and visual inspection covered the conditions listed above. Assistive-technology speech, a full automated accessibility rules scan, physical touch hardware, non-Chromium browsers, learner timing, deployment, and institutional Canvas behavior were outside the verified scope. A page reload clears the in-memory session and transfer plan.
+
 ## Practice Lab 02 · The Moment Between
 
 | Area | Method and result |
