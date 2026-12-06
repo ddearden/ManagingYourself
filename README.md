@@ -11,9 +11,11 @@ The Practice Labs are short browser-based learning activities for *Managing Your
 
 **Module 2 · The Moment Between** — Managing Your Reactions: Emotions, Stress, and Self-Regulation. Play as Avery during a last-minute project change. Decide what to do with an initial draft, assess the situation, construct a response, and compare how different decisions affect the conversation. A second scenario gives students a chance to apply what they practiced. Estimated playing time is 5–7 minutes. [Open Practice Lab 02](./module-2/index.html).
 
+**Module 3 · The Attention Budget** — Managing Attention: Focus, Distraction, and Mental Energy. Balance an important draft and a communication responsibility across six simulated work blocks. Compare strategies under the same starting conditions, then build a plan for a challenging reading. The activity complements the Attention Audit. Estimated playing time is 5–7 minutes. [Open Practice Lab 03](./module-3/index.html).
+
 ### Preview locally
 
-Open `index.html` in a browser and select a lab. You can also open `module-2/index.html` or `module-1/index.html` directly. Keep the directory structure intact. No installation or build is required.
+Open `index.html` in a browser and select a lab, or open its `module-N/index.html` directly. Keep the directory structure intact. No installation or build is required.
 
 To test over HTTP, open a terminal in the `leadership-practice-labs` folder and run this command with Python 3:
 
@@ -21,7 +23,7 @@ To test over HTTP, open a terminal in the `leadership-practice-labs` folder and 
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open [the local directory](http://127.0.0.1:8000/), [Lab 1](http://127.0.0.1:8000/module-1/), or [Lab 2](http://127.0.0.1:8000/module-2/). Stop the server with Ctrl+C when finished.
+Open the local directory or a lab directly. Stop the server with Ctrl+C when finished. [Directory](http://127.0.0.1:8000/) · [Lab 1](http://127.0.0.1:8000/module-1/) · [Lab 2](http://127.0.0.1:8000/module-2/) · [Lab 3](http://127.0.0.1:8000/module-3/)
 
 ### File map
 
@@ -39,6 +41,10 @@ Open [the local directory](http://127.0.0.1:8000/), [Lab 1](http://127.0.0.1:800
 | `module-2/content.js` | Scenarios, available actions, draft fragments, reply text, feedback, and debrief |
 | `module-2/game.js` | Branching rules, message assembly and consequences, session history, and transfer sequence |
 | `module-2/game.css` | Reaction map, assessment board, message builder, comparison, and sequence layouts |
+| `module-3/index.html` | Standalone entry point and inline dashboard illustration |
+| `module-3/content.js` | Scenarios, action descriptions, notification messages, toolkit, and debrief |
+| `module-3/game.js` | Deterministic simulation, dashboard, comparison, toolkit feedback, and in-memory session state |
+| `module-3/game.css` | Resource indicators, action cards, timeline, comparison, and toolkit layouts |
 | [DESIGN-SYSTEM.md](./DESIGN-SYSTEM.md) | Visual and interaction standards |
 | [GAME-DESIGN-STANDARDS.md](./GAME-DESIGN-STANDARDS.md) | Instructional design standards |
 | [TESTING.md](./TESTING.md) | Verification results and acceptance checks |
@@ -51,6 +57,44 @@ Open [the local directory](http://127.0.0.1:8000/), [Lab 1](http://127.0.0.1:800
 4. Use the shared welcome, completion, navigation, feedback, hint, and card builders. For placement, supply selection and placement callbacks to `PracticeLab.selectAndPlace()`, then create sources and destinations by ID. Stage logic validates attempted moves and updates the board.
 5. Test the new lab against [TESTING.md](./TESTING.md). Add an active directory link when the experience is ready for review.
 6. For Module 2, edit scenario and instructional copy in `module-2/content.js`. Keep the option keys stable when changing wording. If an action, option, or condition changes, review its availability and consequence rules in `module-2/game.js`. Retest all valid combinations affected by the change. Rewinding resets the decisions and messages that depend on the initial action. Restart and Play Again also clear completed attempts.
+
+### Lab 3 mechanics and maintenance
+
+Each session starts with 60 simulated minutes, 5 of 6 energy units, and 8 work units remaining on the draft. Five actions each use one 10-minute block. Focused work yields up to 3, 2, or 1 unit depending on starting energy, then costs 2 energy. A focus block immediately after messages or browsing loses 1 unit of potential progress. Nonessential notifications before blocks 2 and 4 can each reduce focused progress by another unit. Preparing the environment silences those alerts. Purposeful breaks restore up to 3 energy, message checking costs 1 energy and addresses the pending message, and browsing leaves work and energy unchanged. The values illustrate trade-offs. They do not measure real-world attention or productivity.
+
+Edit the `rules` object at the top of `module-3/game.js` to adjust block count or length, starting and maximum energy, required work, action effects, or the notification schedule. Keep `workByEnergy` ordered by descending energy threshold with a zero-energy entry. Match any revised notification block numbers to the messages in `module-3/content.js`. Update the scenario, action explanations, instructions, and test expectations when mechanics or session length change. Rerun the sequence and browser checks described in [TESTING.md](./TESTING.md#practice-lab-03--the-attention-budget) to check the balance and confirm that multiple approaches remain viable.
+
+Revise the reading scenario, toolkit cards, and placement-specific guidance in `content.js`. Each card has a stable key, a label, and one explanation for each of the three areas in their displayed order. Check the relevant plan observations in `transferReview` if you add a card or change a key. The browser keeps the original and subsequent simulations in memory until Play Again, Restart, or page reload.
+
+### Review and merge Lab 3
+
+The deliverable lives in the extracted `leadership-practice-labs` folder. In a checkout of `ddearden/ManagingYourself`, update your local `main` to the current upstream revision, then create the development branch. Copy the four `module-3/` files into the repository root’s corresponding folder. Apply the Lab 3 additions to the existing root `index.html`, `README.md`, and `TESTING.md` while retaining newer upstream edits. The existing modules and shared assets need no transfer.
+
+```sh
+git switch -c lead-3030-attention-budget main
+# Transfer the four Module 3 files and apply the three root-file updates.
+git add module-3/ index.html README.md TESTING.md
+git diff --cached --check
+git diff --cached
+git commit -m "Add LEAD 3030 Practice Lab 03: The Attention Budget"
+```
+
+Preview the branch locally, run the [instructor acceptance checks](./TESTING.md#lab-3-instructor-acceptance-checks), then open a pull request through the repository’s normal review process. Keep the changes off the Pages publishing branch until the instructor approves publication. After approval, merge through the reviewed pull request using the existing Pages configuration.
+
+### Lab 3 GitHub Pages and Canvas setup after approval
+
+Verify that the approved deployment serves the standalone page at the expected URL. Keep the direct link available to students alongside the iframe in the Canvas Rich Content Editor’s HTML view. Adjust the frame height after checking scrolling and keyboard access in Student View. The activity requires no Canvas submission or gradebook setup. [Expected Lab 3 GitHub Pages address](https://ddearden.github.io/ManagingYourself/module-3/index.html)
+
+```html
+<iframe
+  src="https://ddearden.github.io/ManagingYourself/module-3/index.html"
+  title="The Attention Budget — LEAD 3030 Practice Lab 03"
+  width="100%"
+  height="860"
+  style="border:0;">
+</iframe>
+<p><a href="https://ddearden.github.io/ManagingYourself/module-3/index.html">Open The Attention Budget in your browser</a></p>
+```
 
 ### Review and merge Lab 2
 

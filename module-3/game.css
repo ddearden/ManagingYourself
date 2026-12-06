@@ -1,0 +1,254 @@
+.attention-stage {
+  display: grid;
+  gap: 18px;
+}
+.attention-stage .stage-intro, .attention-stage .lab-navigation {
+  margin: 0;
+}
+.attention-stage > *, .attention-pair > *, .attention-areas > * {
+  min-width: 0;
+}
+.attention-panel {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding: clamp(12px, 2vw, 18px);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.attention-panel p, .attention-timeline p {
+  margin: 0;
+}
+.attention-pair, .attention-resources, .attention-workspace, .attention-action-grid,
+.attention-toolkit, .attention-areas {
+  display: grid;
+  gap: 10px;
+  align-items: start;
+}
+.attention-resource {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--blue-soft);
+}
+.attention-label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1.35;
+}
+.attention-value {
+  font-size: 0.882rem;
+  font-variant-numeric: tabular-nums;
+  margin: 4px 0;
+}
+.attention-resource progress {
+  display: block;
+  width: 100%;
+  height: 10px;
+  appearance: none;
+  border: 1px solid var(--control-line);
+  border-radius: 8px;
+  background: var(--white);
+  accent-color: var(--steel-strong);
+  color: var(--steel-strong);
+}
+.attention-resource progress::-webkit-progress-bar {
+  background: var(--white);
+  border-radius: 8px;
+}
+.attention-resource progress::-webkit-progress-value {
+  background: var(--steel-strong);
+  border-radius: 8px;
+}
+.attention-resource progress::-moz-progress-bar {
+  background: var(--steel-strong);
+  border-radius: 8px;
+}
+.attention-disclosure > p {
+  padding: 8px 4px;
+}
+.workspace-state, .attention-tradeoff, .attention-placement, .attention-unavailable {
+  display: block;
+  margin-top: 4px;
+}
+.workspace-state, .attention-placement {
+  color: var(--steel-strong);
+}
+.attention-alert {
+  border-inline-start: 3px solid var(--steel-strong);
+  padding-inline-start: 8px;
+}
+.attention-alert.has-notification {
+  background: var(--amber-soft);
+  border-color: var(--amber);
+}
+.attention-options {
+  display: grid;
+  gap: 6px;
+}
+.attention-action-grid {
+  align-items: stretch;
+  margin-top: 4px;
+}
+.attention-options .card-button:disabled, .attention-areas [aria-disabled="true"] {
+  background: var(--linen);
+  color: var(--slate);
+  cursor: default;
+}
+.attention-unavailable {
+  font-weight: 700;
+}
+.attention-model-note {
+  padding-block-start: 8px;
+  border-block-start: 1px solid var(--line);
+}
+.attention-timeline, .attention-placed, .attention-review {
+  list-style: none;
+  padding: 0;
+}
+.attention-timeline {
+  border-inline-start: 2px solid var(--denim);
+  padding-inline-start: 10px;
+}
+.attention-timeline li + li, .attention-review li + li {
+  border-block-start: 1px solid var(--line);
+  margin-block-start: 6px;
+  padding-block-start: 6px;
+}
+.attention-timeline .attention-label {
+  margin-block: 2px;
+}
+.attention-interval {
+  color: var(--steel-strong);
+  font-weight: 700;
+}
+.attention-timeline .attention-event {
+  margin-block-start: 2px;
+}
+.attention-facts {
+  display: grid;
+  gap: 6px 14px;
+}
+.attention-facts div {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 8px;
+  align-items: baseline;
+  padding-block: 3px;
+  border-block-end: 1px solid var(--line);
+}
+.attention-facts dt, .attention-comparison th, .attention-comparison caption {
+  color: var(--ink);
+  font-weight: 700;
+}
+.attention-comparison {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  text-align: start;
+  font-size: 0.882rem;
+}
+.attention-comparison caption {
+  text-align: start;
+  font-size: 1.235rem;
+  padding-block-end: 6px;
+}
+.attention-comparison th, .attention-comparison td {
+  padding: 8px 6px;
+  text-align: start;
+  border-block-end: 1px solid var(--line);
+  vertical-align: top;
+}
+.attention-comparison thead, .attention-changed {
+  background: var(--blue-soft);
+}
+.attention-comparison thead th:first-child {
+  width: 44%;
+}
+.attention-changed {
+  font-weight: 700;
+}
+.attention-select {
+  width: min(100%, 28rem);
+  min-height: 44px;
+  padding: 6px 10px;
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid var(--control-line);
+  border-radius: 8px;
+  font: inherit;
+}
+.attention-panel > .button, .attention-stage > .button {
+  justify-self: start;
+}
+.attention-plan, .attention-selection {
+  background: var(--linen);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.attention-toolkit {
+  align-items: stretch;
+}
+.attention-placement {
+  font-weight: 700;
+}
+.attention-placed li {
+  padding: 6px 0;
+  border-block-end: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+.attention-placed .button {
+  padding: 6px 10px;
+  font-size: 0.882rem;
+}
+.attention-empty {
+  font-style: italic;
+}
+@media (max-width: 479px) {
+  .attention-comparison {
+    font-size: 0.824rem;
+  }
+  .attention-comparison th, .attention-comparison td {
+    padding-inline: 4px;
+  }
+  .attention-comparison thead th:first-child {
+    width: 42%;
+  }
+}
+@media (min-width: 540px) {
+  .attention-workspace, .attention-toolkit, .attention-action-grid, .attention-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .attention-resources {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 720px) {
+  .attention-areas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .attention-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 900px) {
+  .attention-workspace {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .attention-action-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (forced-colors: active) {
+  .attention-resource progress {
+    appearance: auto;
+  }
+}
