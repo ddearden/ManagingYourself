@@ -1,6 +1,36 @@
-# Practice Lab 01 verification
+# Practice Lab verification
 
-## Tests performed
+## Practice Lab 02 · The Moment Between
+
+| Area | Method and result |
+| --- | --- |
+| Branch and consequence rules | Automated checks exercised all 539 valid message combinations across three initial decisions and eight assessment states. They verified component availability, the reply’s treatment of the revision scope, descriptive conditions, and feedback for prior tension, repair, and overlooked requirements. |
+| Browser gameplay | Chromium runs covered all four stages, reaction cards opened out of order, the untimed pause, and proceeding without assessment. Representative outcomes included setting priorities while still frustrated, repairing the first interaction while making an unsupported assumption and commitment, and sending blame with deferred action. Visually reviewed the example outcomes. |
+| Recovery and comparison | Browser checks verified that Try a Different Message preserved the assessment, rewinding cleared dependent choices, completed attempts remained available for side-by-side comparison, and Restart removed the history. Restart cancellation preserved the current run. |
+| Transfer and completion | Rules checks exercised all 325 nonempty ordered subsets of the five actions. Browser checks added, removed, and moved actions in both directions, reviewed a revised sequence, and reached completion with a single action. Play Again reset the run and Finish displayed the return-to-Canvas instruction. |
+| Responsive layout | Completed browser runs at 320, 390, 768, and 1,280 CSS px. Automated checks found no horizontal overflow or clipping of measured controls. Visible buttons, fragment cards, and expandable summaries met the 44 × 44 CSS px target. Visually reviewed the desktop and mobile welcome, desktop message builder, and mobile assessment and outcome views. |
+| Accessibility | Completed Lab 2 using Tab, arrow keys, Enter, and Space. Verified stage-heading focus, visible focus indicators, Escape and focus return in How to Play, polite assessment announcements, and reduced-motion emulation. Automated DOM checks verified heading order, unique IDs, and referenced ARIA IDs on the exercised screens. Selected contrast pairs met their applicable thresholds, including 4.77:1 for white on Steel Blue, 6.13:1 for condition labels, and 5.54:1 for the focus outline against a selected fragment. Emulated touchscreen taps opened the lab and a reaction card. |
+| Static hosting and data | The directory and lab worked under a local HTTP project subpath, and Lab 2 started from a local file. A 390 px cross-origin iframe with `sandbox="allow-scripts"` supported a complete playthrough and kept the host page open after Finish. Browser monitoring found no console errors, failed assets, external application requests, transmission of choices, cookies, web storage, IndexedDB databases, or Cache Storage entries. |
+
+### Module 1 regression during Lab 2 development
+
+Verified that all Module 1 source files and shared assets retained their original SHA-256 hashes. A fresh Chromium run followed the directory link, opened all evidence, completed both pattern reconstructions after trying a rejected placement on each, tried an unchanged comparison choice before replacing the trigger, used a hint in Alex’s case, and passed through the debrief, Finish and Play Again.
+
+### Verification limits
+
+Checks used local Chromium, automated rules and browser interactions, and visual inspection of rendered screens. Screen-reader speech, a full automated accessibility scan, physical touch devices, Safari, Firefox, and the institutional Canvas environment still need verification. Local iframe testing covers the browser behavior of the simulation. Canvas can apply its own embed rules. The 5–7 minute estimate and 10-minute target still need learner timing. A fresh page load starts a fresh session.
+
+### Lab 2 instructor acceptance checks
+
+1. Play the three initial decisions. Review whether the later replies feel plausible, the distinction between emotions and actions is clear, and students can recover from a reactive message.
+2. Compare two different completed attempts. Check that the comparison shows the practical effects of assumptions, access to information, and next steps. In the transfer challenge, try the same actions in a different order and review the feedback.
+3. Ask representative students to complete a first attempt. Check the 5–7 minute estimate and the 10-minute target, especially if students explore multiple attempts.
+4. Complete a run with a physical phone and with NVDA or VoiceOver. Listen for reaction and assessment reveals, draft updates, sequence changes, and stage transitions.
+5. After instructor approval and deployment, verify the HTTPS standalone URL and the saved Canvas embed in Student View on desktop and mobile. Check scrolling, keyboard entry and exit, direct-link fallback, and the return instruction. Confirm the activity is ungraded and requires no submission.
+
+## Practice Lab 01 · The Pattern Detective
+
+### Tests performed
 
 | Area | Method and result |
 | --- | --- |
@@ -16,7 +46,7 @@
 
 The automated checks used Playwright and Chromium outside the lab's source tree. The contrast calculation and browser checks cover the listed conditions. Visual review covered the identified screens. Screen reader speech, a full automated accessibility rules scan, physical touch devices, Safari, Firefox, GitHub Pages deployment, and the institutional Canvas environment remain to be verified. The 5–7 minute estimate awaits learner timing, and a fresh page load starts a fresh run because progress lives in the current page.
 
-## Instructor acceptance checks
+### Instructor acceptance checks
 
 1. Preview the lab alongside the Module 1 overview and confirm the name, instructional language, and debrief align with the course.
 2. Ask representative students to complete a first attempt. Check that most finish in 5–7 minutes and that the activity fits the 10-minute target. Observe whether the reduced guidance in Alex's case supports independent reasoning.

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Practice responding intentionally under stress in this ungraded LEAD 3030 simulation.">
+  <title>The Moment Between | LEAD 3030</title>
+  <link rel="icon" href="../shared-assets/icons/investigate.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../shared-assets/css/practice-lab.css">
+  <link rel="stylesheet" href="./game.css">
+  <script defer src="../shared-assets/js/practice-lab.js"></script>
+  <script defer src="./content.js"></script>
+  <script defer src="./game.js"></script>
+</head>
+<body>
+  <div id="practice-lab"></div>
+  <noscript>
+    <main class="frame surface">
+      <h1>The Moment Between</h1>
+      <p>Enable JavaScript to play. If your course viewer blocks scripts, open the lab directly in your browser.</p>
+    </main>
+  </noscript>
+  <template id="moment-art">
+    <div class="welcome-art moment-art">
+      <svg viewBox="0 0 420 260" role="img" aria-labelledby="moment-art-title moment-art-description" focusable="false">
+        <title id="moment-art-title">Reaction, pause, response</title>
+        <desc id="moment-art-description">A waveform leads to a circular pause symbol, then branches into three possible paths.</desc>
+        <rect x="12" y="12" width="396" height="236" rx="16" fill="var(--paper)" stroke="var(--taupe)"/>
+        <path d="M35 119h19l10-18 13 43 14-62 13 68 12-31h48" class="art-line"/>
+        <path d="M253 119h30q19 0 31-16l17-24q10-14 27-14h20M283 119h95M283 119q19 0 31 16l17 24q10 14 27 14h20" class="art-line"/>
+        <circle cx="209" cy="119" r="44" fill="var(--denim)" stroke="var(--steel-strong)" stroke-width="3"/>
+        <rect x="195" y="103" width="10" height="32" rx="3" fill="var(--ink)"/>
+        <rect x="213" y="103" width="10" height="32" rx="3" fill="var(--ink)"/>
+        <g fill="var(--steel-strong)">
+          <circle cx="380" cy="65" r="5"/><circle cx="380" cy="119" r="5"/><circle cx="380" cy="173" r="5"/>
+        </g>
+        <g class="art-label" aria-hidden="true" text-anchor="middle">
+          <text x="87" y="214">Reaction</text><text x="209" y="214">Pause</text><text x="334" y="214">Response</text>
+        </g>
+      </svg>
+    </div>
+  </template>
+</body>
+</html>

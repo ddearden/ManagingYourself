@@ -1,0 +1,158 @@
+/* Module 2 boards, simulated messages, and sequence controls. */
+.moment-art {
+  border-radius: 14px;
+  background: var(--linen);
+}
+.art-line {
+  fill: none;
+  stroke: var(--steel-strong);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.art-label { fill: var(--ink); font: bold 16px Arial, Helvetica, sans-serif; }
+.moment-stage, .moment-region { display: grid; gap: 18px; }
+.moment-stage .stage-intro, .moment-stage .lab-navigation, .moment-region p { margin: 0; }
+.moment-stage .moment-actions { justify-content: flex-end; }
+.moment-stage h4 { color: var(--ink); margin: 0 0 10px; }
+.moment-message, .moment-panel, .moment-conditions {
+  min-width: 0;
+  padding: clamp(12px, 2.8vw, 22px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+}
+.moment-message { background: var(--linen); border-inline-start: 4px solid var(--steel); }
+.moment-message h3, .moment-panel > h3, .moment-conditions h3 { margin-block-end: 9px; }
+.moment-panel.moment-region > h3 { margin: 0; }
+.neutral-message, .recipient-message { background: var(--blue-soft); }
+.moment-conditions { background: var(--paper); }
+.moment-conditions > p { margin-block-start: 10px; }
+.moment-facts { display: grid; gap: 8px; }
+.moment-facts div {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--white);
+  padding: 7px 10px;
+}
+.moment-facts dt { color: var(--steel-strong); font-size: .882rem; font-weight: 700; }
+.moment-facts dd { margin: 0; }
+
+.reaction-map {
+  position: relative;
+  display: grid;
+  gap: 16px;
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+}
+.reaction-map:has([data-active="true"])::before {
+  content: '';
+  position: absolute;
+  inset: 35px auto 32px 18px;
+  border-inline-start: 2px solid var(--steel-strong);
+}
+.reaction-hub {
+  position: relative;
+  justify-self: start;
+  padding: 4px 10px;
+  background: var(--linen);
+  color: var(--ink);
+  border: 1px solid var(--control-line);
+  border-radius: 8px;
+  font-weight: 700;
+}
+.reaction-hub[data-active="true"] { background: var(--blue-soft); border-color: var(--steel-strong); }
+.reaction-card {
+  position: relative;
+  min-width: 0;
+  margin-inline-start: 16px;
+  border-radius: 11px;
+}
+.reaction-card[data-revealed="true"] { background: var(--blue-soft); }
+.reaction-card[data-revealed="true"]::after {
+  content: '';
+  position: absolute;
+  inset: 22px auto auto -13px;
+  width: 13px;
+  border-block-start: 2px solid var(--steel-strong);
+}
+.reaction-card .card-button, .transfer-options .card-button { font-weight: 700; }
+.reaction-card .card-button[aria-expanded="true"] { background: var(--blue-soft); border-color: var(--steel-strong); }
+.reaction-card p { padding: 10px 12px 13px; }
+
+.pause-steps { display: grid; gap: 12px; padding-inline-start: 1.5em; }
+.pause-detail { margin-block-start: 8px; }
+.pause-detail > .moment-message { margin-block-start: 8px; }
+.assessment-board, .response-layout, .fragment-groups, .outcome-exchange, .comparison-grid, .transfer-layout {
+  display: grid;
+  align-items: start;
+  gap: 14px;
+}
+.assessment-board .button { margin-block-start: 12px; text-align: start; }
+.assessment-result { margin-block-start: 12px; padding-block-start: 12px; border-block-start: 1px solid var(--line); }
+.assessment-result > .moment-facts { margin-block-end: 8px; }
+.fragment-group {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.fragment-group legend { padding-inline: 5px; font-weight: 700; color: var(--ink); }
+.fragment {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+  min-height: 44px;
+  padding: 9px 10px;
+  border: 1px solid var(--control-line);
+  border-radius: 9px;
+  cursor: pointer;
+}
+.fragment + .fragment { margin-block-start: 8px; }
+.fragment input { margin: 5px 0 0; inline-size: 17px; block-size: 17px; accent-color: var(--steel-strong); }
+.fragment:hover, .fragment:has(:checked) { background: var(--blue-soft); }
+.fragment:has(:checked) { box-shadow: inset 0 0 0 1px var(--steel-strong); }
+.fragment:has(:focus-visible) { outline: 3px solid var(--steel-strong); outline-offset: 2px; }
+.fragment-label { display: block; font-weight: 700; color: var(--ink); }
+.fragment-text { display: block; }
+.draft-placeholder { font-style: italic; }
+.moment-details {
+  padding: 0 12px;
+  border: 1px solid var(--control-line);
+  border-radius: 10px;
+}
+.moment-details summary { min-height: 44px; padding-block: 8px; font-weight: 700; cursor: pointer; }
+.moment-details > div { margin-block-end: 10px; }
+
+.transfer-options { list-style: none; padding: 0; }
+.transfer-options, .transfer-sequence { display: grid; gap: 9px; }
+.transfer-sequence { padding-inline-start: 1.45em; }
+.transfer-sequence li { padding: 8px; border: 1px solid var(--line); border-radius: 8px; }
+.transfer-sequence .actions { margin-block-start: 6px; }
+.transfer-sequence .button { padding-inline: 9px; font-size: .882rem; }
+.transfer-add { display: block; color: var(--steel-strong); }
+
+@media (min-width: 550px) {
+  .moment-conditions .moment-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .reaction-map { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .reaction-map:has([data-active="true"])::before { inset-inline-start: 50%; }
+  .reaction-hub { grid-column: 1 / -1; justify-self: center; }
+  .reaction-card { margin: 0; }
+  .reaction-card[data-revealed="true"]:nth-child(even)::after { inset-inline: 100% auto; width: 9px; }
+  .reaction-card[data-revealed="true"]:nth-child(odd)::after { inset-inline: -8px auto; width: 8px; }
+}
+@media (min-width: 720px) {
+  .moment-conditions .moment-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .assessment-board { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
+  .response-layout { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+  .outcome-exchange, .comparison-grid, .transfer-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .draft-preview { position: sticky; top: 12px; }
+}
+@media (forced-colors: active) {
+  .fragment:has(:checked) { border-color: Highlight; }
+  .fragment:has(:focus-visible) { outline-color: Highlight; }
+}
