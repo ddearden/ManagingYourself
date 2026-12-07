@@ -17,6 +17,8 @@ The Practice Labs are short browser-based learning activities for *Managing Your
 
 **Module 5 · The Reliability Challenge** — Following Through: Accountability, Reliability, and Execution. Sequence an execution plan for a team presentation, then respond when a setback puts the deadline at risk. Estimated playing time is 3–5 minutes. [Open Practice Lab 05](./module-5/index.html).
 
+**Module 6 · The Pressure Test** — Managing Yourself Under Pressure: Judgment and Intentional Response. Make three decisions as an assignment deadline, a professor's concern, and a request to arrive early for work converge. Estimated playing time is 3–5 minutes. [Open Practice Lab 06](./module-6/index.html).
+
 ### Preview locally
 
 Open `index.html` in a browser and select a lab, or open its `module-N/index.html` directly. Keep the directory structure intact. No installation or build is required.
@@ -32,6 +34,8 @@ Open the local directory or a lab directly. Stop the server with Ctrl+C when fin
 For Lab 4 in this checkout, start the HTTP server at the repository root, then open [Lab 4](http://127.0.0.1:8000/module-4/).
 
 For Lab 5 in this checkout, open [Lab 5](http://127.0.0.1:8000/module-5/) after starting the local server.
+
+For Lab 6 in this checkout, open [Lab 6](http://127.0.0.1:8000/module-6/) after starting the local server.
 
 ### File map
 
@@ -61,6 +65,10 @@ For Lab 5 in this checkout, open [Lab 5](http://127.0.0.1:8000/module-5/) after 
 | `module-5/content.js` | Scenarios, action cards, observation copy, and debrief |
 | `module-5/game.js` | Shared sequencing board for both stages, feedback rules, and in-memory state |
 | `module-5/game.css` | Responsive sequencing board, action controls, and review layout |
+| `module-6/index.html` | Standalone entry point and inline pressure, pause, and reply illustration |
+| `module-6/content.js` | Scenario, response options, feedback, reminders, review observations, and completion copy |
+| `module-6/game.js` | Shared decision renderer, deterministic review, navigation, and in-memory state |
+| `module-6/game.css` | Responsive situation summary, radio cards, and decision review |
 | [DESIGN-SYSTEM.md](./DESIGN-SYSTEM.md) | Visual and interaction standards |
 | [GAME-DESIGN-STANDARDS.md](./GAME-DESIGN-STANDARDS.md) | Instructional design standards |
 | [TESTING.md](./TESTING.md) | Verification results and acceptance checks |
@@ -73,6 +81,29 @@ For Lab 5 in this checkout, open [Lab 5](http://127.0.0.1:8000/module-5/) after 
 4. Use the shared welcome, completion, navigation, feedback, hint, and card builders. For placement, supply selection and placement callbacks to `PracticeLab.selectAndPlace()`, then create sources and destinations by ID. Stage logic validates attempted moves and updates the board.
 5. Test the new lab against [TESTING.md](./TESTING.md). Add an active directory link when the experience is ready for review.
 6. For Module 2, edit scenario and instructional copy in `module-2/content.js`. Keep the option keys stable when changing wording. If an action, option, or condition changes, review its availability and consequence rules in `module-2/game.js`. Retest all valid combinations affected by the change. Rewinding resets the decisions and messages that depend on the initial action. Restart and Play Again also clear completed attempts.
+
+### Lab 6 mechanics and maintenance
+
+The Pressure Test uses one continuous situation with three decisions. Each response gives immediate feedback and a potential consequence. The second and third decisions recall the preceding choice, and the professor clarifies the required revision at the third decision in every run. The final review lists all three selections and provides two observations that connect the last decision to the earlier ones. Every sequence can reach completion. The times are scenario details. Learners can take as much time as needed.
+
+Edit the wording in `module-6/content.js`. Keep action IDs stable and preserve the approved option order. The two review tables use earlier action IDs as rows and final action IDs as columns. Update the corresponding reminders and review copy when revising an option, then recheck all 27 combinations. Choices live in the current page and clear on Restart, Play Again, or reload. The completion prompts are for private reflection. The lab has no submission, grading, or activity tracking. See [Lab 6 verification](./TESTING.md#practice-lab-06--the-pressure-test) for the conditions tested.
+
+### Lab 6 repository and Canvas setup
+
+Review Lab 6 on the `lead-3030-pressure-test` branch. Deploy after final instructor approval using the existing GitHub Pages configuration.
+
+After instructor approval and deployment, verify the expected standalone address and paste this embed in the Canvas Rich Content Editor's HTML view. Keep the direct link available as a fallback. In Student View, check the saved iframe's scrolling, keyboard access, and return instruction. Adjust the height as needed. [Expected Lab 6 GitHub Pages address](https://ddearden.github.io/ManagingYourself/module-6/index.html)
+
+```html
+<iframe
+  src="https://ddearden.github.io/ManagingYourself/module-6/index.html"
+  title="The Pressure Test — LEAD 3030 Practice Lab 06"
+  width="100%"
+  height="860"
+  style="border:0;">
+</iframe>
+<p><a href="https://ddearden.github.io/ManagingYourself/module-6/index.html">Open The Pressure Test in your browser</a></p>
+```
 
 ### Lab 5 mechanics and maintenance
 
