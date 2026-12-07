@@ -1,5 +1,21 @@
 # Practice Lab verification
 
+## Practice Lab 05 · The Reliability Challenge
+
+| Check | Result |
+| --- | --- |
+| Stage 1 sequencing and feedback | Node evaluated all 6,720 ordered selections of five unique cards from eight. Every selection produced one to four defined, nonduplicated observations. Checks covered work and handoff omissions, delivery and review order, clarification, progress communication, scheduled work, memory, and reminders. The selections produced 372 distinct lists of feedback observations. |
+| Stage 2 sequencing and feedback | Node evaluated all 120 ordered selections of three unique cards from six. Every selection produced two or three defined, nonduplicated observations. Checks covered early contact, the cost of waiting, the timing of assessment and renegotiation, and feasible promises. Both assessment-first and contact-first responses received context-specific feedback. The selections produced 40 distinct lists of feedback observations. |
+| UI sequence coverage | Chrome 158 exercised all 6,840 sequences through the actual stage controls. Each review opened only after the required number of actions, showed the selected order and readable feedback, and offered an enabled Continue or Complete control. The exhaustive run also attempted duplicate and excess selections and removed actions between reviews. |
+| Gameplay and navigation | Chrome 158 completed both stages with representative plans, including sequences with early delivery and delayed communication. Verified duplicate and capacity guards, review gates, reordering, removal, revised feedback, Restart confirmation and cancellation, Play Again, reload, and the Finish return instruction. |
+| Responsive layout and access | Chrome 158 completed the lab at 320, 390, 768, and 1,280 CSS px. All checked screens fit without horizontal overflow. Visible buttons measured at least 44 × 44 CSS px. Visually reviewed desktop welcome and sequencing screens and the 320 px review. A full keyboard run used Tab, Enter, Space, and Escape. Verified focus styling and focus after moves, removal, transitions, and dialog dismissal. Checked heading order, ordered-list rendering, unique IDs, ARIA references, progress, button names and descriptions, and live status. Reduced-motion emulation disabled button transitions. The 320 px run included emulated touch taps. Sampled text contrast ranged from 4.77:1 to 8.64:1 and sampled control outlines ranged from 3.79:1 to 4.15:1. |
+| Standalone, sandboxed iframe, and session data | Chrome completed the lab from a local file and in a local iframe using `sandbox="allow-scripts"` with an opaque origin. HTTP playthroughs requested only local static files. Checked for external requests, WebSockets, cookies, local and session storage, IndexedDB, and Cache Storage. Reload cleared the current decisions. |
+| Existing labs | All 19 files in Modules 1–4 and `shared-assets/` matched their pre-development SHA-256 hashes in the extracted workspace. Representative Chrome walkthroughs began at the directory and reached Finish in all four labs. Paths covered Lab 1 evidence, reconstruction, and the alternate account, Lab 2 reaction, pause, message assembly, and transfer, Lab 3 two work sessions and toolkit, and Lab 4 commitment review and revised capacity comparison. |
+
+### Lab 5 verification limits
+
+These checks covered Chrome and sampled accessibility criteria. Screen-reader speech, a full accessibility conformance audit, physical touch devices, Safari, Firefox, learner timing for the 3–5 minute estimate, and actual Canvas Student View remain unverified. The hash comparison used the extracted workspace baseline. The GitHub Pages address is the expected destination after instructor approval and deployment.
+
 ## Practice Lab 04 · The Commitment Challenge
 
 | Area | Method and result |
