@@ -1,5 +1,20 @@
 # Practice Lab verification
 
+## Practice Lab 06 · The Pressure Test
+
+| Check | Result |
+| --- | --- |
+| All decision sequences | Automated Chrome 158 playthroughs exercised all 27 sequences via the rendered controls at each of 320, 390, 768, and 1,280 CSS px. Each run verified the approved option order, one active selection, feedback and consequence text, the Continue gate, earlier-choice reminders, the standardized professor clarification, and the chronological review. All 27 sequences produced distinct pairs of observations and reached completion and Finish. |
+| Review rules | The review uses two tables keyed by earlier and final action IDs. Each table has nine entries. The browser compared the two visible observations to the entries keyed by the actual selections for every sequence. Copy review checked that each observation reflected the selected decisions and described consequences without asserting submission, arrival, supervisor approval, or other unestablished outcomes. |
+| Layout and accessibility | All checked screens fit at the four viewport widths without horizontal overflow. Visible buttons and radio cards measured at least 44 × 44 CSS px. Reviewed screenshots of the desktop welcome and 320 px decision screen. A complete keyboard run used Tab, Enter, Space, arrow keys, and Escape. Verified visible focus, heading focus, How to Play dialog focus and return, radio-group names and descriptions in Chrome’s accessibility tree, accessible progress, the live feedback region, reduced motion, and an emulated touch selection at 320 px. Sampled text contrast was 4.77:1 to 11.31:1. Sampled control and focus contrast was 4.15:1 to 6.13:1. |
+| Navigation, reset, and session data | Verified the Lab 6 directory link, Restart cancellation and confirmation, Play Again, reload, and the return-to-Canvas instruction. The monitored lab requests used local static GETs. The run detected no WebSockets or script exceptions. Browser checks found empty cookies, local and session storage, IndexedDB, and Cache Storage. |
+| Standalone and iframe | All 27 sequences reached Finish from a local file and in a local iframe with `sandbox="allow-scripts"` and an opaque origin. In the iframe, Finish left the host page in place and displayed the Canvas return instruction. |
+| Existing labs | All 23 files under Modules 1–5 and `shared-assets/` matched their pre-development SHA-256 hashes in the extracted workspace. Representative Chrome playthroughs opened all five labs from the directory and reached Finish. They covered Lab 1 evidence and both reconstructions, Lab 2 the pause and response builder, Lab 3 both work sessions and the strategy toolkit, Lab 4 both commitment boards, and Lab 5 both action sequences. |
+
+### Lab 6 verification limits
+
+Verification used the local extracted workspace and Chrome. Screen-reader speech, a full WCAG 2.2 AA audit, physical-device testing, Safari, Firefox, learner timing for the 3–5 minute estimate, GitHub Pages deployment, and Canvas Student View remain unverified. The hosted URL and iframe setup are documented in [README.md](./README.md#lab-6-repository-and-canvas-setup) for use after instructor approval.
+
 ## Practice Lab 05 · The Reliability Challenge
 
 | Check | Result |

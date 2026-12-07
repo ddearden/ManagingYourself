@@ -1,0 +1,108 @@
+.pressure-screen {
+  display: grid;
+  gap: 12px;
+}
+
+.pressure-screen p { margin: 0; }
+.pressure-screen .lab-navigation { margin-block-start: 4px; }
+
+.pressure-situation {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--linen);
+}
+
+.pressure-situation h3 { font-size: 1rem; }
+
+.pressure-situation dl {
+  display: grid;
+  gap: 2px 16px;
+  margin: 4px 0 0;
+  font-size: 0.824rem;
+  line-height: 1.4;
+}
+
+.pressure-situation dt,
+.pressure-situation dd {
+  display: inline;
+  margin: 0;
+}
+
+.pressure-situation dt { font-weight: 700; }
+
+.pressure-question {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.pressure-reminder {
+  padding-inline-start: 10px;
+  border-inline-start: 3px solid var(--steel);
+  font-size: 0.882rem;
+}
+
+.pressure-options {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.pressure-options legend { padding: 0; }
+
+.pressure-cards {
+  display: grid;
+  gap: 8px;
+  margin-block-start: 6px;
+}
+
+.pressure-cards .pressure-option {
+  display: flex;
+  align-items: start;
+  gap: 9px;
+  padding: 8px 10px;
+  line-height: 1.35;
+}
+
+.pressure-option input {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  margin: 0.15em 0 0;
+  accent-color: var(--steel-strong);
+}
+
+.pressure-option strong,
+.pressure-option .support { display: block; }
+.pressure-option .support { color: var(--slate); }
+
+.pressure-option:has(input:checked) {
+  border-color: var(--steel-strong);
+  background: var(--blue-soft);
+  box-shadow: inset 0 0 0 1px var(--steel-strong);
+}
+
+.pressure-option:has(input:focus-visible) {
+  outline: 3px solid var(--steel-strong);
+  outline-offset: 2px;
+}
+
+.pressure-screen .feedback > p { margin-block-start: 6px; }
+
+.pressure-review {
+  margin: 0;
+  padding-inline-start: 1.45em;
+}
+
+.pressure-review li + li { margin-block-start: 8px; }
+.pressure-review li::marker { color: var(--steel-strong); font-weight: 700; }
+.pressure-review h3 { font-size: 1rem; }
+
+@media (min-width: 640px) {
+  .pressure-situation dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pressure-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (forced-colors: active) {
+  .pressure-option:has(input:focus-visible) { outline-color: Highlight; }
+}
