@@ -1,0 +1,106 @@
+.reliability-screen, .reliability-scenario, .sequencing-board,
+.available-actions, .sequence-plan {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+
+.reliability-scenario { gap: 6px; }
+.reliability-scenario p { margin: 0; }
+.reliability-screen > .button { justify-self: start; }
+
+.commitment-summary {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--linen);
+  font-size: 0.882rem;
+}
+
+.sequencing-board { gap: 20px; }
+.action-cards {
+  display: grid;
+  gap: 8px;
+  grid-auto-rows: 1fr;
+}
+
+.action-cards .card-button {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px 10px;
+  line-height: 1.3;
+}
+
+.action-description { color: var(--slate); }
+.action-state {
+  margin-block-start: auto;
+  padding-block-start: 3px;
+  color: var(--steel-strong);
+  font-size: 0.824rem;
+  font-weight: 700;
+}
+
+.action-cards [aria-disabled="true"]:not([data-selected="true"]),
+.sequence-controls [aria-disabled="true"] {
+  background: var(--paper);
+  cursor: default;
+}
+
+.action-cards [data-selected="true"] {
+  background: var(--blue-soft);
+  box-shadow: inset 0 0 0 1px var(--steel-strong);
+  cursor: default;
+}
+
+.action-cards [data-selected="true"]:focus-visible {
+  box-shadow: 0 0 0 2px var(--white), inset 0 0 0 1px var(--steel-strong);
+}
+
+.sequence-plan {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  background: var(--paper);
+  gap: 8px;
+}
+
+.sequence-count, .sequence-list li::marker, .review-sequence li::marker {
+  color: var(--steel-strong);
+  font-weight: 700;
+}
+
+.sequence-list, .review-sequence ol { padding-inline-start: 1.45em; }
+.sequence-list li + li { margin-block-start: 10px; }
+.sequence-list li > strong {
+  display: block;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.sequence-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-block-start: 4px;
+}
+
+.sequence-controls .button {
+  padding: 5px 8px;
+  font-size: 0.824rem;
+}
+
+.sequence-plan .lab-navigation { margin-block-start: 4px; }
+.review-sequence ol { margin-block-start: 6px; }
+.reliability-takeaway { padding: 12px 15px; }
+
+@media (min-width: 375px) {
+  .action-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 720px) {
+  .sequencing-board { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+}
+
+@media (forced-colors: active) {
+  .action-cards [data-selected="true"] { border: 2px solid Highlight; }
+}
